@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI SmartBox</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #0f172a; color: white; font-family: sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.2); }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="glass w-full max-w-md p-6 shadow-2xl">
+        <h1 class="text-2xl font-bold text-center mb-6 text-cyan-400">🚀 AI SmartBox</h1>
+        
+        <div id="chat-box" class="h-64 overflow-y-auto mb-4 p-2 space-y-2 border-b border-gray-700">
+            <p class="text-sm text-gray-400 italic">SmartBox is ready. Type something below...</p>
+        </div>
+
+        <div class="flex gap-2">
+            <input type="text" id="user-input" placeholder="Ask me anything..." 
+                class="flex-1 bg-gray-800 border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-white">
+            <button onclick="sendMessage()" class="bg-cyan-500 hover:bg-cyan-600 px-4 py-2 rounded-lg font-bold transition">Send</button>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            const input = document.getElementById('user-input');
+            const chatBox = document.getElementById('chat-box');
+            if (input.value.trim() === "") return;
+
+            // User Message
+            const userMsg = document.createElement('div');
+            userMsg.className = "text-right";
+            userMsg.innerHTML = `<span class="bg-cyan-600 px-3 py-1 rounded-lg text-sm">${input.value}</span>`;
+            chatBox.appendChild(userMsg);
+
+            // Simple Response (Wait for AI API in next step)
+            setTimeout(() => {
+                const aiMsg = document.createElement('div');
+                aiMsg.className = "text-left";
+                aiMsg.innerHTML = `<span class="bg-gray-700 px-3 py-1 rounded-lg text-sm">Thinking... (API Connecting Soon)</span>`;
+                chatBox.appendChild(aiMsg);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 500);
+
+            input.value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+</body>
+</html>
